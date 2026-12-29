@@ -90,6 +90,22 @@ class BaseMMM(ABC):
     All agents interact with models through this interface.
     """
 
+    @staticmethod
+    def _validate_fit_data(
+        data: pd.DataFrame, target: str, date_col: str, channels: list[str] | None
+    ) -> None:
+        """Check required inputs before a backend updates its fitted state."""
+        if data.empty:
+            raise ValueError("Cannot fit a model on an empty DataFrame")
+        if target not in data.columns:
+            raise ValueError(f"Missing target column: {target}")
+        if date_col not in data.columns:
+            raise ValueError(f"Missing date column: {date_col}")
+        if channels is not None:
+            missing = [name for name in channels if name not in data.columns]
+            if missing:
+                raise ValueError(f"Missing channel columns: {', '.join(missing)}")
+
     @abstractmethod
     def fit(
         self,

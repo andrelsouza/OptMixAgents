@@ -65,6 +65,7 @@ class RidgeMMM(BaseMMM):
             adstock_rates: Dict of channel → decay rate (0-1). Default 0.5.
             saturation_params: Dict of channel → {half_sat, slope}. Default auto.
         """
+        self._validate_fit_data(data, target, date_col, channels)
         self._data = data.copy().sort_values(date_col).reset_index(drop=True)
         self._target = target
         self._date_col = date_col

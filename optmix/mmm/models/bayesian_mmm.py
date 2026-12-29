@@ -89,6 +89,8 @@ class BayesianMMM(BaseMMM):
             controls: Control variable columns.
             **kwargs: Override MCMC settings (chains, tune, draws, etc.).
         """
+        self._validate_fit_data(data, target, date_col, channels)
+
         from pymc_marketing.mmm.components.adstock import GeometricAdstock
         from pymc_marketing.mmm.components.saturation import LogisticSaturation
         from pymc_marketing.mmm.multidimensional import MMM
